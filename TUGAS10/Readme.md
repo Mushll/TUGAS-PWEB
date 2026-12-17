@@ -1,73 +1,88 @@
-Nama: Mushallina Dzikri Rozana NRP: 5025251218 Kelas: PWEB (B)
+PPDB Online SMK Coding
 
-SPESIFIKASI PROYEK WEBSITE PPDB Online SMK Coding
-Nama Proyek
+Nama: Mushallina Dzikri Rozana
+NRP: 5025251218
+Kelas: PWEB (B)
 
-PPDB Online SMK Coding (Penerimaan Peserta Didik Baru Online)
+Latihan Penggunaan dan Pemilihan Database untuk Back End.
 
-Deskripsi Proyek
+1. Deskripsi Proyek
 
-PPDB Online SMK Coding adalah website yang dibuat untuk memudahkan penerimaan siswa baru secara daring. Website ini punya halaman beranda dan informasi pendaftaran, formulir pendaftaran calon siswa, serta halaman daftar nama pendaftar. Ada juga halaman admin (dengan login) untuk melihat, menambah, mengubah, dan menghapus data pendaftar. Front end dibuat dengan HTML dan CSS, back end dengan PHP, dan data disimpan di MySQL.
+PPDB Online SMK Coding (Penerimaan Peserta Didik Baru Online) adalah website untuk memudahkan penerimaan siswa baru secara daring. Website ini memiliki halaman beranda dan informasi pendaftaran, formulir pendaftaran calon siswa, serta halaman daftar nama pendaftar. Tersedia juga halaman admin (dengan login) untuk melihat, menambah, mengubah, dan menghapus data pendaftar.
 
-Tujuan Proyek
+Front end dibuat dengan HTML dan CSS, back end dengan PHP, dan data disimpan di MySQL.
+
+2. Tujuan Proyek
 Memudahkan calon siswa mendaftar secara online.
 Menyediakan informasi pendaftaran di satu tempat.
 Memudahkan admin mengelola data calon siswa.
 Mengurangi pencatatan data pendaftar secara manual.
-Menerapkan pengelolaan data terstruktur dengan database.
-Fitur Website
+Menerapkan pengelolaan data terstruktur menggunakan database.
+3. Fitur Website
 Front End
-Beranda: pengenalan SMK Coding dan alur pendaftaran singkat.
-Informasi: penjelasan tahapan pendaftaran.
-Formulir Pendaftaran: nama, alamat, jenis kelamin, agama, dan sekolah asal.
-Data Pendaftar: daftar nama dan tanggal daftar (data pribadi lain tidak ditampilkan).
-Login Admin: pintu masuk admin ke dashboard.
+Fitur	Keterangan
+Beranda	Pengenalan SMK Coding dan alur pendaftaran singkat
+Informasi	Penjelasan tahapan pendaftaran
+Formulir Pendaftaran	Input nama, alamat, jenis kelamin, agama, dan sekolah asal
+Data Pendaftar	Daftar nama dan tanggal daftar (data pribadi lain tidak ditampilkan)
+Login Admin	Pintu masuk admin ke dashboard
 Back End
-Autentikasi Admin: verifikasi email dan password.
-Dashboard Admin: total pendaftar dan jumlah pendaftar hari ini.
-Pengelolaan Data: admin melihat seluruh data calon siswa.
-Tambah, Edit, dan Hapus Data.
-Logout: mengakhiri sesi admin.
-Ruang Lingkup Proyek
-Pengelolaan Data
+Fitur	Keterangan
+Autentikasi Admin	Verifikasi email dan password
+Dashboard Admin	Total pendaftar dan jumlah pendaftar hari ini
+Pengelolaan Data	Admin melihat seluruh data calon siswa
+Tambah Data	Menyimpan data calon siswa baru
+Edit Data	Memperbarui data calon siswa
+Hapus Data	Menghapus data calon siswa
+Logout	Mengakhiri sesi admin
+4. Ruang Lingkup Proyek
+4.1 Pengelolaan Data
 
-Database: ppdb_smk_coding, berisi dua tabel:
+Database: ppdb_smk_coding, terdiri dari dua tabel.
 
-users: id, nama, email, password (hash), role.
-calon_siswa: id, nama, alamat, jenis_kelamin, agama, sekolah_asal, tanggal_daftar.
+Tabel users
 
-Admin dapat melihat, menambah, mengubah, dan menghapus data. Pengunjung hanya bisa melihat nama pendaftar.
+Kolom	Tipe Data	Keterangan
+id	INT, PRIMARY KEY, AUTO_INCREMENT	ID pengguna
+nama	VARCHAR(64)	Nama pengguna
+email	VARCHAR(100), UNIQUE	Email untuk login
+password	VARCHAR(255)	Password (hash)
+role	VARCHAR(16)	Peran pengguna (admin)
 
-Logika Bisnis
+Tabel calon_siswa
+
+Kolom	Tipe Data	Keterangan
+id	INT, PRIMARY KEY, AUTO_INCREMENT	ID calon siswa
+nama	VARCHAR(64)	Nama calon siswa
+alamat	VARCHAR(255)	Alamat
+jenis_kelamin	VARCHAR(16)	Jenis kelamin
+agama	VARCHAR(16)	Agama
+sekolah_asal	VARCHAR(64)	Asal sekolah
+tanggal_daftar	TIMESTAMP	Waktu pendaftaran (otomatis)
+
+Admin dapat melihat, menambah, mengubah, dan menghapus data. Pengunjung hanya dapat melihat nama pendaftar.
+
+4.2 Logika Bisnis
 Calon siswa mengisi formulir pendaftaran.
 Data dikirim dengan metode POST ke proses-pendaftaran.php.
-Data divalidasi lalu disimpan ke MySQL.
+Data divalidasi, lalu disimpan ke MySQL.
 Sistem menampilkan notifikasi berhasil atau gagal.
 Admin login untuk masuk ke dashboard.
 Admin mengelola data (tambah, edit, hapus).
-Autentikasi dan Keamanan
-Login memakai email dan password.
-Password disimpan dengan password_hash() dan dicek dengan password_verify().
-Session PHP menjaga status login (session_regenerate_id() saat login).
-Role dicek agar dashboard hanya bisa dibuka admin.
-Prepared statement pada query database untuk mengurangi risiko SQL Injection.
-htmlspecialchars() saat menampilkan data untuk mencegah XSS.
+4.3 Autentikasi dan Keamanan
+Login menggunakan email dan password.
+Password disimpan dengan password_hash() dan diverifikasi dengan password_verify().
+Session PHP menjaga status login (session_regenerate_id() dipanggil saat login).
+Role dicek agar dashboard hanya dapat dibuka oleh admin.
+Prepared statement digunakan pada query database untuk mengurangi risiko SQL Injection.
+htmlspecialchars() digunakan saat menampilkan data untuk mencegah XSS.
 Penghapusan data memakai metode POST dan hanya bisa dilakukan admin.
 Logout menghapus session.
-API
+4.4 API
 
-Pada tahap ini belum ada integrasi API eksternal. Pengembangan selanjutnya bisa mempertimbangkan payment gateway (jika ada biaya pendaftaran) atau WhatsApp API untuk notifikasi.
+Pada tahap ini belum ada integrasi API eksternal. Pengembangan selanjutnya dapat mempertimbangkan payment gateway (jika ada biaya pendaftaran) atau WhatsApp API untuk notifikasi pendaftaran.
 
-Rencana Implementasi
-Tahap	Kegiatan
-1. Analisis Kebutuhan	Menentukan kebutuhan calon siswa dan admin serta fitur website
-2. Perancangan Sistem	Merancang halaman, alur sistem, dan database
-3. Pengembangan Front End	Membuat beranda, formulir, data pendaftar, dan login
-4. Pengembangan Back End	Membuat proses pendaftaran, autentikasi, dan pengelolaan data dengan PHP
-5. Integrasi Database	Menghubungkan website dengan MySQL
-6. Pengujian Sistem	Menguji pendaftaran, login, dashboard, edit, hapus, dan logout
-7. Evaluasi	Memperbaiki kesalahan dan memastikan fitur berjalan
-Teknologi yang Digunakan
+5. Teknologi yang Digunakan
 Komponen	Teknologi
 Front End	HTML, CSS
 Back End	PHP
@@ -75,25 +90,54 @@ Database	MySQL
 Web Server	Apache (XAMPP)
 Code Editor	Visual Studio Code
 Database Management	phpMyAdmin
-Struktur File
+6. Struktur File
 pendaftaran-siswa-2/
 ├── admin/
-│   ├── admin.css
-│   └── index.php
+│   ├── admin.css              # Gaya halaman dashboard admin
+│   └── index.php              # Dashboard admin (statistik + tabel data)
 ├── assets/
-│   └── style.css
-├── buat-admin.php
-├── config.php
-├── form-daftar.php
-├── form-edit.php
-├── hapus.php
-├── index.php
-├── list-siswa.php
-├── login.php
-├── logout.php
-├── ppdb_smk_coding.sql
-├── proses-edit.php
-└── proses-pendaftaran.php
-Hasil yang Diharapkan
+│   └── style.css              # Gaya halaman publik
+├── buat-admin.php             # Membuat akun admin pertama (sekali pakai)
+├── config.php                 # Koneksi database dan fungsi bantu
+├── form-daftar.php            # Formulir pendaftaran
+├── form-edit.php              # Formulir edit data (admin)
+├── hapus.php                  # Proses hapus data (admin)
+├── index.php                  # Beranda dan informasi
+├── list-siswa.php             # Daftar nama pendaftar (publik)
+├── login.php                  # Login admin
+├── logout.php                 # Logout
+├── ppdb_smk_coding.sql        # Struktur database
+├── proses-edit.php            # Proses update data (admin)
+└── proses-pendaftaran.php     # Proses simpan pendaftaran
+7. Rencana Implementasi
+Tahap	Kegiatan
+1. Analisis Kebutuhan	Menentukan kebutuhan calon siswa dan admin serta fitur website
+2. Perancangan Sistem	Merancang halaman, alur sistem, dan database
+3. Pengembangan Front End	Membuat beranda, formulir, data pendaftar, dan login
+4. Pengembangan Back End	Membuat proses pendaftaran, autentikasi, dan pengelolaan data dengan PHP
+5. Integrasi Database	Menghubungkan website dengan MySQL
+6. Pengujian Sistem	Menguji pendaftaran, login, dashboard, edit, hapus, dan logout
+7. Evaluasi dan Penyempurnaan	Memperbaiki kesalahan dan memastikan fitur berjalan
+8. Cara Menjalankan
+Salin folder project ke htdocs/ XAMPP.
+Jalankan Apache dan MySQL di XAMPP.
+Buka phpMyAdmin, lalu import ppdb_smk_coding.sql.
+Sesuaikan config.php jika MySQL memakai password.
+Buka http://localhost/pendaftaran-siswa-2/buat-admin.php untuk membuat akun admin pertama.
+Buka http://localhost/pendaftaran-siswa-2/ untuk menggunakan website, dan login.php untuk masuk sebagai admin.
+9. Tampilan Aplikasi
+
+Tambahkan screenshot di sini, contoh: ![Beranda](screenshots/beranda.png)
+
+Halaman	Screenshot
+Beranda	
+Formulir Pendaftaran	
+Data Pendaftar	
+Login Admin	
+Dashboard Admin	
+Edit Data	
+10. Hasil yang Diharapkan
 
 Website PPDB Online SMK Coding yang dapat dipakai calon siswa untuk mendaftar secara daring dan membantu admin mengelola data pendaftar dengan lebih terstruktur dan efisien.
+
+Link localhost: http://localhost/pendaftaran-siswa-2/
